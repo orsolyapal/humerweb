@@ -6,7 +6,7 @@ import { inject, Injectable } from '@angular/core';
 })
 export class EmployeeService {
   http = inject(HttpClient);
-  url = 'http://localhost:8080/employees';
+  url = 'http://127.0.0.1:8000/api/employees';
 
 
   findAll() {    

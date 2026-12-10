@@ -1,4 +1,23 @@
 <h2>Dolgozók</h2>
-<p>
-    Ide jönnek a dolgozók adatai
-</p>
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Név</th>
+            <th>Település</th>
+            <th>Fizetés</th>
+            <th>Beosztás</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for(employee of employeeList(); track employee.id){
+            <tr>
+                <td>{{employee.id}}</td>
+                <td>{{employee.name}}</td>
+                <td>{{employee.city}}</td>
+                <td>{{employee.salary}}</td>
+                <td>{{employee.positionId}}</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { EmployeeService } from '../shared/employee-service';
 
 @Component({
@@ -9,15 +9,16 @@ import { EmployeeService } from '../shared/employee-service';
 })
 export class EmployeeComponent {
   employeeService = inject(EmployeeService);
-
+  employeeList = signal<any[]>([]); // signal típusa <any[]>, kezdőérték: ([]) - üres tömb
   ngOnInit() {
-    this.employeeService.findAll();
+    this.getEmployees();
   }
 
   getEmployees() {
     this.employeeService.findAll().subscribe({
-      next: (data:any) => { // Handle the response data here
-        console.log(data);
+      next: (res:any) => { // Handle the response data here
+        console.log(res);
+        this.employeeList.set(res.data);
       },
       error: (error:any) => {
         console.error('Error fetching employees:', error);
