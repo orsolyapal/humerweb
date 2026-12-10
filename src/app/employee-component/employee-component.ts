@@ -1,3 +1,13 @@
+/*
+* File: employee-component.ts
+* Author: Pál Orsolya
+* Copyright: 2026, Pál Orsolya
+* Group: Szoft II-E
+* Date: 2026-12-10
+* Github: https://github.com/orsolyapal/
+* Licenc: MIT
+*/
+
 import { Component, inject, signal } from '@angular/core';
 import { EmployeeService } from '../shared/employee-service';
 
