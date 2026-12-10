@@ -10,16 +10,29 @@
 
 import { Component, inject, signal } from '@angular/core';
 import { EmployeeService } from '../shared/employee-service';
+import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-employee-component',
-  imports: [],
+  imports: [ReactiveFormsModule],
   templateUrl: './employee-component.html',
   styleUrl: './employee-component.css',
 })
 export class EmployeeComponent {
+  
+  isModalVisible = false;
   employeeService = inject(EmployeeService);
   employeeList = signal<any[]>([]); // signal típusa <any[]>, kezdőérték: ([]) - üres tömb
+
+  builder = inject(FormBuilder); // bekérő űrlap felépítése
+  employeeForm = this.builder.group({ // űrlapelemek megadása: 
+    name: [''], // üresre inicializálom a bekérő mezőt
+    city: [''],
+    salary: [''],
+    positionId: ['']
+  });
+
+
   ngOnInit() {
     this.getEmployees();
   }
@@ -34,5 +47,24 @@ export class EmployeeComponent {
         console.error('Error fetching employees:', error);
       }
     });
+  }
+
+  save(){
+    this.createEmployee();
+  } 
+
+  createEmployee(){
+    
+    this.showModal();
+    console.log("Működik..");
+    console.log(this.employeeForm.value);
+  }
+
+  showModal(){
+    this.isModalVisible=true;
+  }
+
+  hideModal(){
+    this.isModalVisible=false;
   }
 }
