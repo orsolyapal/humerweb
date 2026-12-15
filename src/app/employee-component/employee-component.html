@@ -51,7 +51,13 @@
                         <label for="name" class="form-label">Név</label>
                         <input type="text" formControlName="name" class="form-control" id="">
                         <label for="city" class="form-label">Település</label>
-                        <input type="text" formControlName="name" class="form-control" id="">
+                        <input type="text" formControlName="city" class="form-control" id="">
+                        <label for="positionId" class="form-label">Pozíció:</label>
+                        <select formControlName="positionId" id="positionId">
+                            <option value="1">Fejlesztő</option>
+                            <option value="2">Tesztelő</option>
+                            <option value="3">Takarító</option>
+                        </select><br>
                         <label for="salary" class="form-label">Fizetés</label>
                         <input type="text" formControlName="salary" class="form-control" id="">
                     </div>
@@ -62,7 +68,7 @@
             <div class="modal-footer">
                 <button (click)=hideModal() type="button" 
                 class="btn btn-secondary" data-bs-dismiss="modal">Bezárás</button>
-                <button (click)=hideModal() type="button" 
+                <button (click)=save() type="button" 
                 class="btn btn-primary" form="employeeForm">Mentés</button>
             </div>
         </div>
