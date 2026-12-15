@@ -62,9 +62,10 @@ export class EmployeeComponent {
         Swal.fire({
           title: "Sikeres mentés!",
           icon: "success"
-        });
-        
+        });        
         this.hideModal();
+        this.employeeForm.reset();
+        this.getEmployees();
       }, 
       error: (error:any) => {
         console.error(error);
@@ -73,7 +74,7 @@ export class EmployeeComponent {
           title: "Nem sikerült elmenteni a dolgozót!"
         })
       }
-    });
+    });    
   }
 
   showModal(){
@@ -81,8 +82,6 @@ export class EmployeeComponent {
   }
 
   hideModal(){
-    this.isModalVisible=false;
-    this.employeeForm.reset();
-    this.getEmployees();
+    this.isModalVisible=false;    
   }
 }
