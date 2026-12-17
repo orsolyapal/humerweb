@@ -93,10 +93,31 @@ export class EmployeeComponent {
     console.log("Módosítás...");
   }
 
-  deleteEmployee(employee_id:number){
-    this.employeeService.delete(employee_id).subscribe({
+  startDelete(id: number){
+    Swal.fire({
+      title: "Biztos benne?",
+      text: "Nem visszavonható!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#3085d6",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Igen",
+      cancelButtonText: "Mégsem"
+    }).then((result) => {
+      if (result.isConfirmed) {
+        this.deleteEmployee(id);        
+      }        
+    });
+  }
+
+  deleteEmployee(id:number){
+    this.employeeService.delete(id).subscribe({
       next: (res) => {
-        console.log("A tolgozó törlésre került: " + res);
+        Swal.fire({
+          title: "Törölve",
+          text: "Dolgozó törlésre került.",
+          icon: "success"
+        });
         this.getEmployees();
       },
       error: (err) => {
