@@ -84,4 +84,24 @@ export class EmployeeComponent {
   hideModal(){
     this.isModalVisible=false;    
   }
+
+  editEmployee(employee:any){
+    console.log("Szerkesztés..."+employee.id+employee.name);
+  }
+
+  updateEmployee(employee:any){
+    console.log("Módosítás...");
+  }
+
+  deleteEmployee(employee_id:number){
+    this.employeeService.delete(employee_id).subscribe({
+      next: (res) => {
+        console.log("A tolgozó törlésre került: " + res);
+        this.getEmployees();
+      },
+      error: (err) => {
+        console.log("A tolgozó törlése sikertelen " + err);
+      }
+    });
+  }
 }
