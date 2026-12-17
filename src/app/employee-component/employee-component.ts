@@ -22,9 +22,10 @@ import Swal  from 'sweetalert2';
 export class EmployeeComponent {
   
   isModalVisible = false;
+  isAddMode = true;
   employeeService = inject(EmployeeService);
   employeeList = signal<any[]>([]); // signal típusa <any[]>, kezdőérték: ([]) - üres tömb
-
+  editingId = 0;
   builder = inject(FormBuilder); // bekérő űrlap felépítése
   employeeForm = this.builder.group({ // űrlapelemek megadása: 
     name: [''], // üresre inicializálom a bekérő mezőt
@@ -51,7 +52,11 @@ export class EmployeeComponent {
   }
 
   save(){
-    this.createEmployee();
+    if (this.isAddMode) {
+      this.createEmployee();
+    } else {
+      this.updateEmployee();
+    }    
   } 
 
   createEmployee(){
@@ -82,15 +87,34 @@ export class EmployeeComponent {
   }
 
   hideModal(){
-    this.isModalVisible=false;    
+    this.isModalVisible=false;  
+    this.isAddMode=true;
+    this.employeeForm.reset();  
   }
 
   editEmployee(employee:any){
-    console.log("Szerkesztés..."+employee.id+employee.name);
+    this.isAddMode=false;
+    this.isModalVisible=true;
+    this.editingId = employee.id;
+
+    this.employeeForm.patchValue({
+      name: employee.name,
+      city: employee.city,
+      salary: employee.salary,
+      positionId: employee.positionId
+    });
+    
   }
 
-  updateEmployee(employee:any){
-    console.log("Módosítás...");
+  updateEmployee(){
+    this.employeeService.update(this.employeeForm.value,this.editingId).subscribe({
+      next: (res) => {
+        console.log("Módosítás: "+res);
+        this.getEmployees();
+        this.hideModal();
+      },
+      error: (err) => {}
+    });
   }
 
   deleteEmployee(employee_id:number){

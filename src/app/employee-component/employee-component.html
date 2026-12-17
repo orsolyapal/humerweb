@@ -41,15 +41,25 @@
 <div class="modal show" tabindex="-1">
     <div class="modal-dialog">
         <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Dolgozó hozzáadása</h5>
-                <button (click)=hideModal() type="button" class="btn-close" 
-                data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
+            
+                <div class="modal-header">
+                    <h5 class="modal-title">{{isAddMode?'Dolgozó hozzáadása':'Módosítás'}}</h5>
+                    <button (click)=hideModal() type="button" class="btn-close" 
+                    data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>    
+            
+               
+            
             <div class="modal-body">
                 
                 <form id="employeeForm" [formGroup]="employeeForm" (ngSubmit)="save()">
+                    
                     <div>
+                        @if(isAddMode){
+                            <label for="id" class="form-label">ID</label>
+                            <input type="text" formControlName="name" class="form-control" 
+                            id="id" readonly value="{{editingId}}" >
+                        }
                         <label for="name" class="form-label">Név</label>
                         <input type="text" formControlName="name" class="form-control" id="">
                         <label for="city" class="form-label">Település</label>
