@@ -21,8 +21,8 @@ export class EmployeeService {
     return this.http.get(this.url+ "/" + id);
   }
 
-  update(employee:any){
-    return this.http.put(this.url+ "/" + employee.id, employee);
+  update(employee:any, id: number){
+    return this.http.put(this.url+ "/" + id, employee);
   }
 
   delete(id:number){
